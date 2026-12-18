@@ -14,8 +14,12 @@ import LatestPosts from "../components/LatestPosts.astro";
       mobile. This is where I write about what I learn along the way.
     </p>
     <div class="cta animate-p animate-delay-4">
-      <a href="/blog" class="btn btn-primary">Read my blog</a>
-      <a href="/contact" class="btn btn-secondary">Get in touch</a>
+      <a href="/blog" class="btn btn-primary">
+        Read my blog
+      </a>
+      <a href="/contact" class="btn btn-secondary">
+        Get in touch
+      </a>
     </div>
   </section>
 
@@ -40,7 +44,7 @@ import LatestPosts from "../components/LatestPosts.astro";
   }
 
   .name {
-    font-family: "Fraunces", serif;
+    font-family: var(--font-fraunces);
     font-size: clamp(2.5rem, 6vw, 4rem);
     font-weight: 700;
     line-height: 1.1;
@@ -108,14 +112,28 @@ import LatestPosts from "../components/LatestPosts.astro";
     animation: fadeInUp 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
   }
 
-  .animate-delay-1 { animation-delay: 0.1s; }
-  .animate-delay-2 { animation-delay: 0.25s; }
-  .animate-delay-3 { animation-delay: 0.4s; }
-  .animate-delay-4 { animation-delay: 0.55s; }
+  .animate-delay-1 {
+    animation-delay: 0.1s;
+  }
+  .animate-delay-2 {
+    animation-delay: 0.25s;
+  }
+  .animate-delay-3 {
+    animation-delay: 0.4s;
+  }
+  .animate-delay-4 {
+    animation-delay: 0.55s;
+  }
 
   @keyframes fadeInUp {
-    from { opacity: 0; transform: translateY(30px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -127,7 +145,11 @@ import LatestPosts from "../components/LatestPosts.astro";
   }
 
   @media (max-width: 640px) {
-    .cta { flex-direction: column; }
-    .btn { text-align: center; }
+    .cta {
+      flex-direction: column;
+    }
+    .btn {
+      text-align: center;
+    }
   }
 </style>

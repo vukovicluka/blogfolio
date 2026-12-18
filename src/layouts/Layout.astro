@@ -2,6 +2,7 @@
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import Head from "../components/Head.astro";
+import { Font } from "astro:assets";
 
 interface Props {
   title?: string;
@@ -23,13 +24,9 @@ const { title, description } = Astro.props;
     <link rel="manifest" href="/site.webmanifest" />
 
     <Head title={title} description={description} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
+    <Font cssVariable="--font-inter" preload />
+    <Font cssVariable="--font-fraunces" />
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"
@@ -93,7 +90,7 @@ const { title, description } = Astro.props;
     flex-direction: column;
     background-color: #fff;
     color: #111;
-    font-family: "Inter", "Fraunces", "Helvetica Neue", Arial, sans-serif;
+    font-family: var(--font-inter);
     line-height: 1.6;
   }
 

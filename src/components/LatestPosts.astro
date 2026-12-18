@@ -11,39 +11,39 @@ const latestPosts = allPosts
 <section id="latest-posts" aria-label="Latest blog posts">
   <div class="section-header animate">
     <h2 class="section-title">Latest posts</h2>
-    <a href="/blog" class="view-all">View all →</a>
+    <a href="/blog" class="view-all">
+      View all →
+    </a>
   </div>
   <div class="blog-list">
-    {
-      latestPosts.map((post, i) => (
-        <article class={`blog-card animate animate-card-${i + 1}`}>
-          <a href={`/blog/${post.id}`}>
-            <h3 class="post-title">{post.data.title}</h3>
-            <div class="meta">
-              <span class="date">
-                {post.data.publishDate.toLocaleDateString("en-US", {
-                  year: "numeric",
-                  month: "long",
-                  day: "numeric",
-                })}
-              </span>
-              <span class="dot">·</span>
-              <span class="reading-time">
-                {calculateReadingTime(post.body ?? "")}
-              </span>
+    {latestPosts.map((post, i) => (
+      <article class={`blog-card animate animate-card-${i + 1}`}>
+        <a href={`/blog/${post.id}`}>
+          <h3 class="post-title">{post.data.title}</h3>
+          <div class="meta">
+            <span class="date">
+              {post.data.publishDate.toLocaleDateString("en-US", {
+                year: "numeric",
+                month: "long",
+                day: "numeric",
+              })}
+            </span>
+            <span class="dot">·</span>
+            <span class="reading-time">
+              {calculateReadingTime(post.body ?? "")}
+            </span>
+          </div>
+          <p class="description">{post.data.description}</p>
+          {post.data.tags && post.data.tags.length > 0 && (
+            <div class="tags">
+              {(post.data.tags as string[]).map((tag) => (
+                <span class="tag">{tag}</span>
+              ))}
             </div>
-            <p class="description">{post.data.description}</p>
-            {post.data.tags && post.data.tags.length > 0 && (
-              <div class="tags">
-                {(post.data.tags as string[]).map((tag) => (
-                  <span class="tag">{tag}</span>
-                ))}
-              </div>
-            )}
-          </a>
-        </article>
-      ))
-    }
+          )}
+        </a>
+      </article>
+    ))}
   </div>
 </section>
 
@@ -62,7 +62,7 @@ const latestPosts = allPosts
   }
 
   .section-title {
-    font-family: "Fraunces", serif;
+    font-family: var(--font-fraunces);
     font-size: 1.5rem;
     font-weight: 600;
     margin: 0;
