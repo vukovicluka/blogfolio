@@ -9,17 +9,16 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/rss": "^4.0.15",
-    "@astrojs/sitemap": "^3.7.0",
-    "astro": "^5.15.9",
-    "sharp": "^0.34.5"
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.2",
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
-    "@typescript-eslint/parser": "^8.54.0",
-    "eslint": "^9.39.2",
-    "eslint-plugin-astro": "^1.5.0",
-    "eslint-plugin-jsx-a11y": "^6.10.2",
-    "prettier": "3.8.1",
-    "prettier-plugin-astro": "0.14.1"
+    "@typescript-eslint/parser": "^8.76.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-astro": "^3.2.3",
+    "prettier": "3.10.3",
+    "prettier-plugin-astro": "1.1.2"
   }
 }

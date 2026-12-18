@@ -17,9 +17,9 @@ export function calculateReadingTime(
     // Remove HTML tags
     .replace(/<[^>]*>/g, "")
     // Remove markdown links but keep the text
-    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/\[([^\]]+)]\([^)]+\)/g, "$1")
     // Remove markdown images
-    .replace(/!\[([^\]]*)\]\([^)]+\)/g, "")
+    .replace(/!\[([^\]]*)]\([^)]+\)/g, "")
     // Remove markdown headers
     .replace(/#{1,6}\s/g, "")
     // Remove bold/italic markers
@@ -28,7 +28,10 @@ export function calculateReadingTime(
     .replace(/^>\s/gm, "");
 
   // Count words
-  const words = plainText.trim().split(/\s+/).filter((word) => word.length > 0);
+  const words = plainText
+    .trim()
+    .split(/\s+/)
+    .filter((word) => word.length > 0);
   const wordCount = words.length;
 
   // Calculate reading time in minutes

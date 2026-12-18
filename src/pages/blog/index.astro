@@ -27,7 +27,7 @@ const sortedPosts: CollectionEntry<"blog">[] = allBlogPosts.sort(
       {
         sortedPosts.map((post) => (
           <article class="blog-card">
-            <a href={`/blog/${post.slug}`}>
+            <a href={`/blog/${post.id}`}>
               <h2>{post.data.title}</h2>
               <div class="meta">
                 <p class="date">
@@ -38,7 +38,7 @@ const sortedPosts: CollectionEntry<"blog">[] = allBlogPosts.sort(
                   })}
                 </p>
                 <span class="reading-time">
-                  {calculateReadingTime(post.body)}
+                  {calculateReadingTime(post.body ?? "")}
                 </span>
               </div>
               <p class="description">{post.data.description}</p>

@@ -17,7 +17,7 @@ const latestPosts = allPosts
     {
       latestPosts.map((post, i) => (
         <article class={`blog-card animate animate-card-${i + 1}`}>
-          <a href={`/blog/${post.slug}`}>
+          <a href={`/blog/${post.id}`}>
             <h3 class="post-title">{post.data.title}</h3>
             <div class="meta">
               <span class="date">
@@ -29,7 +29,7 @@ const latestPosts = allPosts
               </span>
               <span class="dot">·</span>
               <span class="reading-time">
-                {calculateReadingTime(post.body)}
+                {calculateReadingTime(post.body ?? "")}
               </span>
             </div>
             <p class="description">{post.data.description}</p>
